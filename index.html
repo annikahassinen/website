@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">HabitTracker</div>
+    <div class="nav-links">
+      <a href="#" data-page="dashboard">Dashboard</a>
+      <a href="#" data-page="habits">Tottumukset</a>
+      <a href="#" data-page="stats">Tilastot</a>
+      <a href="#" data-page="history">Historia</a>
+      <!-- <button id="darkToggle">🌙</button> -->
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- DASHBOARD -->
+    <section class="page" id="dashboard">
+      <h2>Dashboard</h2>
+      <h3 id="dateDisplay">Hei, tänään on 23.4.</h3>
+      <p class="subtext">Tehdään hyvä päivä 💪</p>
+
+      <!-- PROGRESS -->
+      <div class="card">
+         <p id="progressText"></p>
+        <div class="progress-bar">
+          <div class="progress" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form">
+          <input type="text" id="dashboardInput" placeholder="Lisää tottumus tähän päivään...">
+          <button id="dashboardAddBtn">Lisää</button>
+        </div>
+      </div>
+
+      <!-- HABIT LIST PLACEHOLDER -->
+      <div class="card" id="todayHabits">
+        <div class="habit-item">
+          <input type="checkbox">
+          <span>Juo vettä</span>
+        </div>
+
+        <div class="habit-item completed">
+          <input type="checkbox" checked>
+          <span>Treenaa</span>
+        </div>
+
+        <div class="habit-item">
+          <input type="checkbox">
+          <span>Lue kirjaa</span>
+        </div>
+      </div>
+    </section> 
+
+    <!-- HABITS -->
+    <section class="page hidden" id="habits">
+      <h2>Tottumukset</h2>
+
+      <div class="card">
+        <div class="form">
+          <input type="text" placeholder="Uusi tottumus...">
+          <button>Lisää</button>
+        </div>
+      </div>
+
+      <div class="card" id="allHabits">
+        <div class="habit-row">
+        <span>${habit.name}</span>
+        <div>
+          <button class="edit">✏️</button>
+          <button class="delete">🗑</button>
+        </div>
+      </div>
+        <div class="habit-row">
+          <span>Juo vettä</span>
+          <div>
+            <button class="edit">✏️</button>
+            <button class="delete">🗑</button>
+          </div>
+        </div>
+
+        <div class="habit-row">
+          <span>Treenaa</span>
+          <div>
+            <button class="edit">✏️</button>
+            <button class="delete">🗑</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="page hidden" id="stats">
+      <h2>Tilastot</h2>
+
+      <!-- KPI CARDS -->
+      <div class="stats-grid">
+
+        <div class="card kpi">
+          <h3 id="totalDone">0</h3>
+          <p>Suoritusta yhteensä</p>
+        </div>
+
+        <div class="card kpi">
+          <h3 id="bestStreak">0 🔥</h3>
+          <p>Paras streak</p>
+        </div>
+
+        <div class="card kpi">
+          <h3 id="activeDays">0</h3>
+          <p>Aktiivisia päiviä</p>
+        </div>
+
+      </div>
+
+      <!-- CHART -->
+      <div class="card">
+        <h3>Viikkonäkymä</h3>
+        <canvas id="habitChart"></canvas>
+      </div>
+
+      <!-- BREAKDOWN -->
+      <div class="card">
+        <h3>Habit breakdown</h3>
+        <div id="breakdown"></div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="page hidden" id="history">
+      <h2>Historia</h2>
+
+      <div class="card" id="habitList">
+        <h4>23.4</h4>
+        <p class="done">✔ Juo vettä</p>
+        <p class="missed">✘ Treenaa</p>
+      </div>
+
+      <div class="card" id="habitList">
+        <h4>22.4</h4>
+        <p class="done">✔ kaikki tehty 🎉</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
